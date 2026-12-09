@@ -36,6 +36,16 @@ EVIDENCE: dict[str, tuple[str, ...]] = {
     "version control": ("Git", "GitHub", "GitLab", "Bitbucket", "SVN"),
     "containers": ("Docker", "Kubernetes", "Podman"),
     "orchestration": ("Kubernetes", "Airflow", "Step Functions"),
+    "de-identification": ("de-identified", "de-identification", "deidentified", "anonymized", "anonymised", "anonymization", "patient identifiers", "data masking", "field-level masking"),
+    "data archival": ("lifecycle rules", "archival", "archive", "archiving", "cold storage", "Coldline", "Nearline", "Glacier", "retention policy", "retention policies"),
+    "data retention": ("lifecycle rules", "retention policy", "retention policies", "archival", "expiration schedule"),
+    "healthcare data": ("pharmacy claims", "clinical data", "EHR", "EMR", "HL7", "FHIR", "patient records", "claims data"),
+    "disaster recovery": ("cross-region replication", "DR drills", "RTO", "RPO", "failover", "backup and restore"),
+    "feature store": ("Feast", "Tecton", "Vertex AI Feature Store", "SageMaker Feature Store"),
+    "mlops": ("Vertex AI", "Kubeflow", "MLflow", "SageMaker", "Vertex AI Pipelines"),
+    "data warehouse": ("BigQuery", "Snowflake", "Redshift", "Synapse", "Databricks SQL"),
+    "batch processing": ("Spark", "PySpark", "Dataflow", "Airflow", "Hadoop"),
+    "stream processing": ("Kafka Streams", "Spark Structured Streaming", "Flink", "Kinesis", "Dataflow"),
 }
 
 

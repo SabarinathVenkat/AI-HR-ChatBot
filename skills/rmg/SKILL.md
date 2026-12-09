@@ -51,12 +51,19 @@ template. The result goes to a client, so it must be true: the candidate will be
    (Bridge and Summit only), and `--inferred "A, B"` for skills inferred from evidence in the
    resume; the checker refuses an inference that has none). If it reports a problem, put the original wording back for
    that line and run it again. **Do not show text that fails the check.**
-6. **Fill the template.** Run `python scripts/inspect_template.py assets/template.docx` to see its structure. Then edit a
-   copy of the template with python-docx: replace the text inside its existing paragraphs and cells, and copy an existing
-   paragraph when you need one more bullet. Do not change styles, fonts, colours or spacing. No typed bullet characters, no
-   blank lines used for spacing, no page breaks. Keep within the template's page design (never more than 10 pages).
+6. **Fill the template.** The company template can change at any time, so never rely on what you remember of it: read it fresh
+   every run. Run `python scripts/inspect_template.py assets/template.docx` (or the template RMG attached, which takes priority
+   over the bundled one) and map each part of the resume (name, role line, summary, skills, education, highlights, projects) to
+   where the template keeps it. Then edit a copy of the template with python-docx: replace the text inside its existing
+   paragraphs and cells, and copy an existing paragraph when you need one more bullet. Where the inspector shows "line breaks
+   inside" (for example a whole Skills block in one paragraph), keep those breaks, the label runs and the value runs, and replace
+   only the text between them; do not split the block into new paragraphs. Do not change styles, fonts, colours or spacing. No
+   typed bullet characters, no blank lines used for spacing, no page breaks. Keep within the template's page design (never more
+   than 10 pages). If you cannot tell where a part belongs, say which part and ask RMG; do not guess.
    Then run the check once more on the finished Word file, adding `--template assets/template.docx` so the template's own
-   headings are not mistaken for claims. Also make sure no sample text from the template is left.
+   headings are not mistaken for claims. Then run `python scripts/inspect_template.py assets/template.docx --leftovers <finished.docx>`:
+   it must report no sample text left. Also check the role line and the education lines: keep the template's own wording around
+   the values (for example the "(N+ years exp)" part) and keep separators between degree, institution and year.
    If RMG chose pictures to keep, run `python scripts/place_badges.py <finished.docx> <final.docx> badges/badge1.png ...` with only
    those. It puts them in the header's empty right cell, under the company logo. If it says "not placed", tell RMG in the note.
 7. **Hand over two things**, as described in `reference/output-format.md`: the tailored `.docx`, and a short "JD match and

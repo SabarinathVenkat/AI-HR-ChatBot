@@ -360,3 +360,33 @@ def test_added_skills_do_not_excuse_a_made_up_number_or_term(checker):
                              ["Kubernetes"], [], added=["Kubernetes"])
 
     assert {p["kind"] for p in problems} == {"new_number", "new_term"}
+
+
+def test_the_evidence_list_knows_data_engineering_and_healthcare_hints(levels):
+    import related
+
+    assert related.evidence_for("data archival", "Set up Cloud Storage lifecycle rules") == ["lifecycle rules"]
+    assert related.evidence_for("de-identification", "Removed patient identifiers from extracts") == ["patient identifiers"]
+    assert related.evidence_for("healthcare data", "Designed tables for pharmacy claims") == ["pharmacy claims"]
+    assert related.evidence_for("HIPAA", "pharmacy claims, patient identifiers") == []  # a compliance claim needs the candidate's word
+    assert related.evidence_for("Feature Store", "BigQuery, Spark, Kafka") == []
+
+
+def test_the_inspector_shows_line_breaks_and_finds_sample_text_left_over(tmp_path):
+    inspector = load(SKILL / "scripts" / "inspect_template.py", "skill_inspect2")
+    sample = "This sentence is sample text that must be replaced before hand over"
+
+    def make(name, texts):
+        doc = Document()
+        paragraph = doc.add_paragraph(texts[0])
+        for text in texts[1:]:
+            paragraph.add_run().add_break()
+            paragraph.add_run(text)
+        path = tmp_path / name
+        doc.save(path)
+        return str(path)
+
+    template = make("t.docx", ["SKILLS", sample, "Another short line"])
+    assert any("2 line break(s) inside" in line for line in inspector.describe(template))
+    assert inspector.leftovers(template, make("done.docx", ["SKILLS", "Real candidate text here", "Python"])) == []
+    assert inspector.leftovers(template, make("bad.docx", ["SKILLS", sample, "Python"])) == [sample]
