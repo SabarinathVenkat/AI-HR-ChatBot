@@ -151,6 +151,10 @@ works. Older databases gain the new `file_key` column automatically when the app
   voice service), Word installed (the downloaded files are opened in Word to show them), and `ANTHROPIC_API_KEY`.
   `--no-voice` records a silent video; `--demo-template` uses the generic template instead of the Ideas2IT one.
   The narration text is the `NARRATION` dictionary at the top of the script; edit it and run again.
+- `scripts/record_skill_video.py` records a narrated explainer of the Resume Tailor skill (how to set it up, how to use it, about
+  3.5 minutes) into `docs/video/rmg_skill_setup_and_use_narrated.mp4` (git-ignored). The scripts shown are the skill's real ones, run live on
+  the made-up data in `var/dummy` (make it with `var/dummy/run_dummy.py`); the set-up screens are illustrative cards, not screenshots.
+  Same installs as above, plus Pillow; Word must be installed for the finished-page picture. `--no-voice` records a silent version.
 
 ## The issue log (where to look when something goes wrong)
 
