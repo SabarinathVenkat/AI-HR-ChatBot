@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 GUIDE = ROOT / "var" / "guide"
 FONT = ROOT / "var" / "showcase_font.b64"
-OUT = ROOT / "docs" / "guide" / "rmg_skill_setup_guide.html"
+OUT = ROOT / "var" / "guide" / "ideas2it_resume_builder_setup_guide.html"  # not in git: it holds screenshots with a client JD
 
 
 def read(name: str) -> str:
@@ -94,7 +94,7 @@ def build() -> str:
     cov = read("cov.txt")
     summit = read("summit.txt")
     out = json.loads((GUIDE / "out.json").read_text(encoding="utf-8"))
-    finished = base64.b64encode((GUIDE / "finished.png").read_bytes()).decode()
+    finished = ""
     font = FONT.read_text().strip()
     css = CSS.replace("__FONT__", font)
 
@@ -110,15 +110,15 @@ def build() -> str:
 </div></section>
 
 <section class="pale" id="setup"><div class="wrap">
-<div class="section-head"><div class="eyebrow">Part 1</div><h2>Set it up once, in about five minutes</h2>
-<p class="lead">A skill is a folder of instructions and small scripts that Claude loads when a task fits it. You add it once and it shows up for every chat.</p></div>
+<div class="section-head"><div class="eyebrow">Part 1</div><h2>Set it up once, in about two minutes</h2>
+<p class="lead">A skill is a folder of instructions and small scripts that Claude loads when a task fits it. You add it once and it is there for every chat. These are real screens from Claude.</p></div>
 <ol class="steps">
-<li class="step"><div><div class="num">1</div><h3>Get the skill file</h3><p>Ask the owner of the skill for <b>ideas2it-resume-builder.zip</b>. It is one zip with a folder inside. Do not unzip it.</p>
-<ul><li>Keep the zip as it is. Claude reads the zip.</li><li>The company template is already inside it.</li></ul></div>{shot("setup1", "Settings, then Capabilities (or Customize), then Skills")}</li>
-<li class="step"><div><div class="num">2</div><h3>Upload it in Claude</h3><p>Open Claude, go to <b>Settings</b>, then <b>Capabilities</b> (it may read <b>Customize</b>), find <b>Skills</b>, choose <b>Upload skill</b> and pick the zip.</p>
-<ul><li>Code execution and file creation must be switched on in the same Capabilities page. The skill runs small scripts, so it needs them.</li><li>On a company plan an admin can switch the skill on for everyone, so people do not upload it one by one.</li></ul></div>{shot("setup2", "Upload skill, choose the zip")}</li>
-<li class="step"><div><div class="num">3</div><h3>Switch it on</h3><p>After the upload the skill appears in the list as <b>ideas2it-resume-builder</b>. Make sure its toggle is on.</p></div>{shot("setup3", "ideas2it-resume-builder shown in the Skills list, toggle on")}</li>
-<li class="step"><div><div class="num">4</div><h3>Check that it is there</h3><p>Start a new chat and ask:</p><p class="prompt">What skills do you have for resumes?</p><p>Claude should name the Ideas2IT_ResumeBuilder skill and say what it does.</p></div>{shot("setup4", "Claude naming the Ideas2IT_ResumeBuilder skill")}</li>
+<li class="step"><div><div class="num">1</div><h3>Open Plugins, then Add</h3><p>Ask the owner of the skill for <b>ideas2it-resume-builder.zip</b> and keep it zipped. In Claude, open <b>Plugins</b> in the left menu, click <b>Add</b> at the top right and choose <b>Upload plugin</b>.</p>
+<ul><li>The company template is already inside the zip.</li></ul></div>{shot("S1", "Plugins, then Add, then Upload plugin")}</li>
+<li class="step"><div><div class="num">2</div><h3>Choose the zip and upload</h3><p>Pick <b>ideas2it-resume-builder.zip</b>. Claude shows a preview with the skill's name and what it does. Click <b>Upload</b>.</p>
+<ul><li>Only upload plugins you trust. This one only adds instructions for Claude.</li></ul></div>{shot("S2", "Choose the zip, check the preview, click Upload")}</li>
+<li class="step"><div><div class="num">3</div><h3>Check that it is added</h3><p>The skill now shows as <b>Added</b>, with its description and the file it reads. Click <b>Try in chat</b> to start using it.</p>
+<ul><li>"Developer: You" means the account that uploaded it.</li></ul></div>{shot("S3", "The skill is added and listed under Skills")}</li>
 </ol>
 <div class="strip"><strong>Claude Code users:</strong> put the folder <b>ideas2it-resume-builder</b> in <b>.claude/skills/</b> (this project) or <b>~/.claude/skills/</b> (every project). It is picked up the next time you start Claude Code.</div>
 </div></section>
@@ -128,7 +128,7 @@ def build() -> str:
 <div class="needs">
 <div><h3>The job description</h3><p>A file, pasted text, or just a list of the must-have and nice-to-have skills. If it covers several roles, say which one.</p></div>
 <div><h3>The candidate's resume</h3><p>Word, PDF or plain text. A Word file lets the skill lift certification badges from its header.</p></div>
-<div><h3>The level</h3><p>Mirror, Bridge or Summit (see Part 4). If you say nothing, you get Mirror.</p></div>
+<div><h3>The level</h3><p>Mirror, Bridge or Summit (see Part 4). Claude asks you first, as a choice.</p></div>
 <div><h3>The template</h3><p>Already inside the skill. Attach it only if you want a different one.</p></div>
 </div>
 <div class="strip warnstrip"><strong>Privacy:</strong> a resume is personal data. Use the company Claude account, and do not paste resumes anywhere else.</div>
@@ -136,16 +136,16 @@ def build() -> str:
 
 <section class="pale" id="use"><div class="wrap">
 <div class="section-head"><div class="eyebrow">Part 3</div><h2>Use it, step by step</h2>
-<p class="lead">Below is a real run on a made-up resume (Asha Verma, Java developer) against a made-up Java job. The command output is exactly what the skill's scripts printed.</p></div>
+<p class="lead">These are real screens from a run on a made-up Data Engineer resume against a CVS Data Engineer JD. You click choices; you type almost nothing.</p></div>
 <ol class="steps">
-<li class="step"><div><div class="num">1</div><h3>Attach the files and ask</h3><p>Attach the resume and the JD, then write what you want in plain words.</p>
-<p class="prompt">Tailor the attached resume to the attached JD in the company template. Level: Mirror.</p></div>{shot("use1", "Files attached and the request typed")}</li>
-<li class="step"><div><div class="num">2</div><h3>Claude measures the match first</h3><p>It lists the must-haves and nice-to-haves from the JD, then counts how many the resume really shows.</p></div>{term("python scripts/coverage.py --resume resume.txt --required \"Java, Spring Boot, ...\"", cov)}</li>
-<li class="step"><div><div class="num">3</div><h3>It asks about the gaps, once</h3><p>For each skill the resume does not show, Claude asks the candidate whether they have it. If they say yes, it goes only into the projects they name. If they say no, or do not answer, it stays a gap.</p></div>{shot("use3", "Claude asking which gap skills the candidate has")}</li>
-<li class="step"><div><div class="num">4</div><h3>It rewrites inside the template</h3><p>Summary, skills and project lines are reworded toward the JD. Employers, titles, dates, numbers and results are copied exactly. The template's fonts, margins and layout are kept.</p></div>{shot("use4", "Claude's progress and the tailored resume file")}</li>
-<li class="step"><div><div class="num">5</div><h3>Badges</h3><p>If the Word resume has small pictures in its header, the skill takes them out and shows you the file names. <b>Tell it which to keep.</b> A photo of the candidate looks like a badge, so nothing is placed without your answer.</p></div>{term("python scripts/extract_badges.py resume.docx badges", html.escape(out["extract"]))}</li>
-<li class="step"><div><div class="num">6</div><h3>The result and the notes</h3><p>You get the Word file, the match score before and after, the list of gaps, and a note for every change. Download the file and send it to the candidate to approve.</p></div>
-<div class="finished" style="display:block"><figure class="shot"><img src="data:image/png;base64,{finished}" alt="Finished resume page, made-up data"><figcaption>The finished first page (made-up data)</figcaption></figure></div></li>
+<li class="step"><div><div class="num">1</div><h3>Start with the skill name</h3><p>In a new chat, type <b>/ideas2it-resume-builder</b> and say what you want, for example: tailor my resume to a job description.</p></div>{shot("S4", "A new chat starting with /ideas2it-resume-builder")}</li>
+<li class="step"><div><div class="num">2</div><h3>Pick the match level</h3><p>Claude always asks this first. Choose <b>Mirror</b>, <b>Bridge</b> or <b>Summit</b> (see Part 4). Mirror is recommended.</p></div>{shot("S5", "Claude asks which match level to use")}</li>
+<li class="step"><div><div class="num">3</div><h3>Attach the JD and the resume</h3><p>Attach the job description (PDF, Word or pasted text) and the candidate's resume (Word is best, because the header badges can be lifted).</p></div>{shot("S6", "The JD and the resume attached")}</li>
+<li class="step"><div><div class="num">4</div><h3>Tick the skills you really have</h3><p>Claude lists what the resume already shows, then asks about the gaps as tick boxes. Tick only skills you have really worked with, or choose Skip.</p></div>{shot("S7", "Tick the gap skills you really have; the draft appears on the right")}</li>
+<li class="step"><div><div class="num">5</div><h3>Pick the project for each skill</h3><p>For each skill you ticked, choose the project where you used it, or all relevant projects.</p></div>{shot("S8", "Choose the project for each confirmed skill")}</li>
+<li class="step"><div><div class="num">6</div><h3>Review the result and the notes</h3><p>You get the tailored Word resume in the company template, a list of where each confirmed skill was placed, and the gaps that remain. Read every line, then send it to the candidate to approve. To change the level, ask Claude to rebuild.</p></div>{shot("S9", "The tailored resume, the notes and the remaining gaps")}</li>
+<li class="step"><div><div class="num">7</div><h3>What the checks look like</h3><p>Behind the scenes the skill measures the match with a script. This is its real output on the made-up resume.</p></div>{term('python scripts/coverage.py --resume resume.txt --required "Python, Java, GCP, ..."', cov)}</li>
+<li class="step"><div><div class="num">8</div><h3>Badges</h3><p>If the Word resume has small pictures in its header, the skill takes them out and asks which to keep. A photo of the candidate looks like a badge, so nothing is placed without your answer.</p></div>{term("python scripts/extract_badges.py resume.docx badges", html.escape(out["extract"]))}</li>
 </ol>
 </div></section>
 
