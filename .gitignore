@@ -25,4 +25,4 @@ demo_template.docx
 # Skills: the company template stays out of the public repository; built zips and the installed copy are generated
 skills/rmg/assets/*.docx
 skills/dist/
-.claude/skills/rmg-resume-tailor/
+.claude/skills/ideas2it-resume-builder/

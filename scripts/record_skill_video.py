@@ -86,7 +86,7 @@ ul.n{font-size:25px;line-height:1.55;margin:8px 0 0 20px}
 <div class="card rv"><b>Summit</b><span>Aim for at least 80 percent of the must-have skills shown.</span></div></div></div>
 <div class=scene id=s_need><h2>What you need</h2>
 <div class="step rv"><i>1</i>Claude Desktop or claude.ai, on a plan with code execution turned on</div>
-<div class="step rv"><i>2</i>The skill zip file&nbsp;<span class=path>rmg-resume-tailor.zip</span></div>
+<div class="step rv"><i>2</i>The skill zip file&nbsp;<span class=path>ideas2it-resume-builder.zip</span></div>
 <div class="step rv"><i>3</i>The company resume template&nbsp;<span class=path>template.docx</span></div></div>
 <div class=scene id=s_setup><h2>Set it up for yourself</h2>
 <div class="step rv"><i>1</i>Open Claude, then&nbsp;<span class=path>Settings</span></div>
@@ -302,7 +302,7 @@ def print_output(page, text: str, limit: int = 16) -> None:
 
 def record(narrate: bool) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    work = Path(tempfile.mkdtemp()) / "rmg-resume-tailor"
+    work = Path(tempfile.mkdtemp()) / "ideas2it-resume-builder"
     shutil.copytree(SKILL, work, ignore=shutil.ignore_patterns("__pycache__", "template.docx"))
     results = json.loads((DUMMY / "results.json").read_text(encoding="utf-8"))
     ben = results["candidates"]["Ben Carter (partial fit)"]["levels"]["summit"]["notes"]

@@ -99,7 +99,7 @@ def build() -> str:
     css = CSS.replace("__FONT__", font)
 
     body = f"""
-<header class="topbar"><b>Resume Tailor skill</b>
+<header class="topbar"><b>Ideas2IT_ResumeBuilder skill</b>
 <nav><a href="#setup">Set up</a><a href="#data">What you need</a><a href="#use">Use it</a><a href="#levels">Levels</a><a href="#checks">Safety checks</a><a href="#help">If stuck</a></nav></header>
 <main>
 <section class="hero" id="top"><div class="wrap">
@@ -113,14 +113,14 @@ def build() -> str:
 <div class="section-head"><div class="eyebrow">Part 1</div><h2>Set it up once, in about five minutes</h2>
 <p class="lead">A skill is a folder of instructions and small scripts that Claude loads when a task fits it. You add it once and it shows up for every chat.</p></div>
 <ol class="steps">
-<li class="step"><div><div class="num">1</div><h3>Get the skill file</h3><p>Ask the owner of the skill for <b>rmg-resume-tailor.zip</b>. It is one zip with a folder inside. Do not unzip it.</p>
+<li class="step"><div><div class="num">1</div><h3>Get the skill file</h3><p>Ask the owner of the skill for <b>ideas2it-resume-builder.zip</b>. It is one zip with a folder inside. Do not unzip it.</p>
 <ul><li>Keep the zip as it is. Claude reads the zip.</li><li>The company template is already inside it.</li></ul></div>{shot("setup1", "Settings, then Capabilities (or Customize), then Skills")}</li>
 <li class="step"><div><div class="num">2</div><h3>Upload it in Claude</h3><p>Open Claude, go to <b>Settings</b>, then <b>Capabilities</b> (it may read <b>Customize</b>), find <b>Skills</b>, choose <b>Upload skill</b> and pick the zip.</p>
 <ul><li>Code execution and file creation must be switched on in the same Capabilities page. The skill runs small scripts, so it needs them.</li><li>On a company plan an admin can switch the skill on for everyone, so people do not upload it one by one.</li></ul></div>{shot("setup2", "Upload skill, choose the zip")}</li>
-<li class="step"><div><div class="num">3</div><h3>Switch it on</h3><p>After the upload the skill appears in the list as <b>rmg-resume-tailor</b>. Make sure its toggle is on.</p></div>{shot("setup3", "rmg-resume-tailor shown in the Skills list, toggle on")}</li>
-<li class="step"><div><div class="num">4</div><h3>Check that it is there</h3><p>Start a new chat and ask:</p><p class="prompt">What skills do you have for resumes?</p><p>Claude should name the Resume Tailor skill and say what it does.</p></div>{shot("setup4", "Claude naming the Resume Tailor skill")}</li>
+<li class="step"><div><div class="num">3</div><h3>Switch it on</h3><p>After the upload the skill appears in the list as <b>ideas2it-resume-builder</b>. Make sure its toggle is on.</p></div>{shot("setup3", "ideas2it-resume-builder shown in the Skills list, toggle on")}</li>
+<li class="step"><div><div class="num">4</div><h3>Check that it is there</h3><p>Start a new chat and ask:</p><p class="prompt">What skills do you have for resumes?</p><p>Claude should name the Ideas2IT_ResumeBuilder skill and say what it does.</p></div>{shot("setup4", "Claude naming the Ideas2IT_ResumeBuilder skill")}</li>
 </ol>
-<div class="strip"><strong>Claude Code users:</strong> put the folder <b>rmg-resume-tailor</b> in <b>.claude/skills/</b> (this project) or <b>~/.claude/skills/</b> (every project). It is picked up the next time you start Claude Code.</div>
+<div class="strip"><strong>Claude Code users:</strong> put the folder <b>ideas2it-resume-builder</b> in <b>.claude/skills/</b> (this project) or <b>~/.claude/skills/</b> (every project). It is picked up the next time you start Claude Code.</div>
 </div></section>
 
 <section id="data"><div class="wrap">
@@ -175,15 +175,15 @@ def build() -> str:
 <div class="section-head"><div class="eyebrow">Part 6</div><h2>If something is off</h2></div>
 <ol class="steps">
 <li class="step single"><div><h3>The skill does not show up</h3><p>Check that the upload finished, the toggle is on, and code execution is on in Capabilities. Then start a new chat, because an old chat does not pick up new skills.</p></div></li>
-<li class="step single"><div><h3>Claude does not use the skill</h3><p>Name it in your request: "use the rmg-resume-tailor skill".</p></div></li>
+<li class="step single"><div><h3>Claude does not use the skill</h3><p>Name it in your request: "use the ideas2it-resume-builder skill".</p></div></li>
 <li class="step single"><div><h3>The upload is refused</h3><p>The zip must hold one folder with SKILL.md directly inside it, and be under the size limit. Ask the skill owner for a fresh zip.</p></div></li>
 <li class="step single"><div><h3>The match looks low</h3><p>That is usually real gaps, not a fault. Answer the gap questions, or rebuild in Bridge or Summit and read the warning.</p></div></li>
 </ol>
 <div class="strip"><strong>Still stuck?</strong> Send the skill owner your request and Claude's reply. Please do not send the resume itself unless asked.</div>
 </div></section>
-<footer class="wrap" style="padding:28px 0;color:var(--muted);font-size:.9rem">Resume Tailor skill. Built by Sabarinath Venkatachalam at Ideas2IT.</footer>
+<footer class="wrap" style="padding:28px 0;color:var(--muted);font-size:.9rem">Ideas2IT_ResumeBuilder skill. Built by Sabarinath Venkatachalam at Ideas2IT.</footer>
 </main>"""
-    return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resume Tailor skill | Setup guide</title><style>{css}</style></head><body>{body}</body></html>'
+    return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ideas2IT_ResumeBuilder skill | Setup guide</title><style>{css}</style></head><body>{body}</body></html>'
 
 
 def main() -> None:

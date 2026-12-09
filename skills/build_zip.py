@@ -2,12 +2,12 @@
 
 Both want a zip whose top folder is named after the skill and holds SKILL.md:
 
-  rmg-resume-tailor/
+  ideas2it-resume-builder/
     SKILL.md
     reference/...  scripts/...  examples/...  assets/template.docx (if you put it there)
 
-  python skills/build_zip.py                  writes skills/dist/rmg-resume-tailor.zip (with the template, if you added one)
-  python skills/build_zip.py --no-template    writes skills/dist/rmg-resume-tailor-without-template.zip, a small file that is easy
+  python skills/build_zip.py                  writes skills/dist/ideas2it-resume-builder.zip (with the template, if you added one)
+  python skills/build_zip.py --no-template    writes skills/dist/ideas2it-resume-builder-without-template.zip, a small file that is easy
                                               to email; whoever installs it adds assets/template.docx afterwards
 
 claude.ai: Settings > Capabilities > Skills > upload the zip (needs a paid plan with code execution on).
@@ -18,7 +18,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-SKILL_NAME = "rmg-resume-tailor"
+SKILL_NAME = "ideas2it-resume-builder"
 SOURCE = Path(__file__).resolve().parent / "rmg"
 DIST = Path(__file__).resolve().parent / "dist"
 SKIP = {"__pycache__"}

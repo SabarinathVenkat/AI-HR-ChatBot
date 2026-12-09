@@ -81,8 +81,8 @@ command again. Which line does it point at, and why?
 ## Use it in Claude Code
 
 ```
-python skills/install.py              # for this project: copies it to .claude/skills/rmg-resume-tailor
-python skills/install.py --personal   # for you, in every project: ~/.claude/skills/rmg-resume-tailor
+python skills/install.py              # for this project: copies it to .claude/skills/ideas2it-resume-builder
+python skills/install.py --personal   # for you, in every project: ~/.claude/skills/ideas2it-resume-builder
 ```
 
 Then start Claude Code and ask, for example: *"Tailor this resume to this job description using the RMG skill"* and attach or
@@ -92,7 +92,7 @@ and run the installer again, because the installer copies whatever is in the fol
 ## Use it in claude.ai
 
 ```
-python skills/build_zip.py            # writes skills/dist/rmg-resume-tailor.zip
+python skills/build_zip.py            # writes skills/dist/ideas2it-resume-builder.zip
 ```
 
 Upload the zip in Settings, Capabilities, Skills (a paid plan with code execution turned on). Then, in a chat, attach the job

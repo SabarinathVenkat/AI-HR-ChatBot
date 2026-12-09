@@ -3,8 +3,8 @@
 Claude Code finds a skill in a folder named after it, under `.claude/skills/` (this project only) or `~/.claude/skills/` (every
 project on this computer). The source lives in `skills/rmg/`, so this script copies it there under the skill's real name.
 
-  python skills/install.py              install for this project  (.claude/skills/rmg-resume-tailor)
-  python skills/install.py --personal   install for you, in every project (~/.claude/skills/rmg-resume-tailor)
+  python skills/install.py              install for this project  (.claude/skills/ideas2it-resume-builder)
+  python skills/install.py --personal   install for you, in every project (~/.claude/skills/ideas2it-resume-builder)
 
 Run it again after you change the skill: it replaces the installed copy.
 """
@@ -13,7 +13,7 @@ import shutil
 import sys
 from pathlib import Path
 
-SKILL_NAME = "rmg-resume-tailor"
+SKILL_NAME = "ideas2it-resume-builder"
 SOURCE = Path(__file__).resolve().parent / "rmg"
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 IGNORE = shutil.ignore_patterns("__pycache__", "*.pyc")

@@ -277,7 +277,7 @@ def skills() -> Svg:
 
     d.node(56, 212, 176, 88, "Task router", "picks by task type", "or skill description", tag="NEW", style="new")
 
-    d.node(320, 120, 272, 88, "Resume tailoring", "rmg-resume-tailor", "Polish or Deep match", tag="SKILL", style="focal")
+    d.node(320, 120, 272, 88, "Resume tailoring", "ideas2it-resume-builder", "Polish or Deep match", tag="SKILL", style="focal")
     d.node(632, 120, 272, 88, "JD briefing", "analysis + briefing", "written when a JD is added", tag="IN THE APP")
     d.node(944, 120, 272, 88, "Layout + template check", "Word file vs template", "fixed at download", tag="IN THE APP")
 

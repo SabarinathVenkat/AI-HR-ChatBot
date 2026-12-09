@@ -215,9 +215,9 @@ def test_the_zip_has_the_skill_folder_at_its_top_with_skill_md_inside(tmp_path):
     target = builder.build(tmp_path)
 
     names = zipfile.ZipFile(target).namelist()
-    assert target.name == "rmg-resume-tailor.zip"
-    assert "rmg-resume-tailor/SKILL.md" in names
-    assert "rmg-resume-tailor/scripts/check_claims.py" in names and "rmg-resume-tailor/reference/playbook.md" in names
+    assert target.name == "ideas2it-resume-builder.zip"
+    assert "ideas2it-resume-builder/SKILL.md" in names
+    assert "ideas2it-resume-builder/scripts/check_claims.py" in names and "ideas2it-resume-builder/reference/playbook.md" in names
     assert not any("__pycache__" in n or n.endswith(".pyc") for n in names)
 
 
@@ -234,15 +234,15 @@ def test_the_light_zip_leaves_the_company_template_out_but_keeps_everything_else
     light_path = builder.build(tmp_path / "out", with_template=False)
     light = zipfile.ZipFile(light_path).namelist()
 
-    assert light_path.name == "rmg-resume-tailor-without-template.zip"
-    assert "rmg-resume-tailor/assets/template.docx" in full
-    assert "rmg-resume-tailor/assets/template.docx" not in light
-    assert "rmg-resume-tailor/SKILL.md" in light and "rmg-resume-tailor/assets/README.md" in light
+    assert light_path.name == "ideas2it-resume-builder-without-template.zip"
+    assert "ideas2it-resume-builder/assets/template.docx" in full
+    assert "ideas2it-resume-builder/assets/template.docx" not in light
+    assert "ideas2it-resume-builder/SKILL.md" in light and "ideas2it-resume-builder/assets/README.md" in light
 
 
 def test_installing_copies_the_skill_under_its_real_name_and_replaces_an_old_copy(tmp_path):
     installer = load(ROOT / "install.py", "skill_install")
-    stale = tmp_path / "rmg-resume-tailor"
+    stale = tmp_path / "ideas2it-resume-builder"
     stale.mkdir()
     (stale / "old.txt").write_text("from an older version")
 
