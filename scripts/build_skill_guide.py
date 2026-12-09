@@ -181,7 +181,7 @@ def build() -> str:
 </ol>
 <div class="strip"><strong>Still stuck?</strong> Send the skill owner your request and Claude's reply. Please do not send the resume itself unless asked.</div>
 </div></section>
-<footer class="wrap" style="padding:28px 0;color:var(--muted);font-size:.9rem">Resume Tailor skill. Built by Sabari at Ideas2IT.</footer>
+<footer class="wrap" style="padding:28px 0;color:var(--muted);font-size:.9rem">Resume Tailor skill. Built by Sabarinath Venkatachalam at Ideas2IT.</footer>
 </main>"""
     return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resume Tailor skill | Setup guide</title><style>{css}</style></head><body>{body}</body></html>'
 

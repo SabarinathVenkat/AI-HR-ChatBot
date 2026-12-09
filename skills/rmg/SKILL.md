@@ -2,7 +2,7 @@
 name: rmg-resume-tailor
 description: Tailor a candidate's resume to one job description (JD) in the Ideas2IT resume template, without inventing facts. Use when RMG (resource management) gives a JD and a candidate's resume and wants a client-ready tailored resume, a JD match score, or the list of skills the candidate lacks. Also use to check a tailored resume for claims the original resume does not support. Never invents an employer, title, date, certification, number or result. In Mirror mode it adds no skill the resume does not show; in Bridge and Summit it may add skills to projects to raise the match, with a warning and a note for every change, and the candidate must approve before anything goes to a client.
 metadata:
-  author: Sabari
+  author: Sabarinath Venkatachalam
 ---
 
 # RMG resume tailor
@@ -86,4 +86,4 @@ five. Both obey the rules above. Neither raises the match by claiming skills: on
 
 ## About
 
-Built by Sabari at Ideas2IT. Questions or improvements: ask the author.
+Built by Sabarinath Venkatachalam at Ideas2IT. Questions or improvements: ask the author.
