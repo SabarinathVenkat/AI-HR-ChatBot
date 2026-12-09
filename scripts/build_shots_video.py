@@ -41,9 +41,21 @@ PAGE = """<html><body style="margin:0;width:1920px;height:1080px;background:#f3f
 <div style="background:#f87d39;color:#fff;font-weight:700;font-size:30px;padding:8px 22px;border-radius:30px">%(step)s</div>
 <div style="color:#fff;font-size:40px;font-weight:600;letter-spacing:-.5px">%(title)s</div></div>
 <div style="position:absolute;top:96px;bottom:0;left:0;right:0;display:grid;place-items:center">
-<img src="data:image/png;base64,%(img)s" style="max-width:1760px;max-height:900px;border-radius:14px;box-shadow:0 18px 50px #00132d40;border:1px solid #d2dce6;background:#fff"></div>
+<img src="data:image/png;base64,%(img)s" style="border-radius:14px;box-shadow:0 18px 50px #00132d40;border:1px solid #d2dce6;background:#fff"></div>
 <div style="position:absolute;right:40px;bottom:14px;color:#455d74;font-size:22px">Ideas2IT_ResumeBuilder</div>
 </body></html>"""
+
+
+def sharp(src: Path, dst: Path, box: tuple[int, int] = (1840, 930)) -> str:
+    """Scale the screenshot to fit the slide with Lanczos resampling (clearer than the browser's), never more than 1.6x up."""
+    from PIL import Image
+
+    im = Image.open(src).convert("RGB")
+    scale = min(box[0] / im.width, box[1] / im.height, 1.6)
+    if scale != 1:
+        im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+    im.save(dst)
+    return base64.b64encode(dst.read_bytes()).decode()
 
 
 def build(folder: Path) -> Path:
@@ -53,7 +65,7 @@ def build(folder: Path) -> Path:
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 1920, "height": 1080})
         for i, (shot, title, text) in enumerate(SLIDES, start=1):
-            img = base64.b64encode((folder / f"{shot}.png").read_bytes()).decode()
+            img = sharp(folder / f"{shot}.png", work / f"fit{i}.png")
             step, _, rest = title.partition("  ")
             page.set_content(PAGE % {"step": html.escape(step), "title": html.escape(rest), "img": img})
             png = work / f"slide{i}.png"
@@ -61,7 +73,7 @@ def build(folder: Path) -> Path:
             audio, seconds = rv.narration_clip(text)
             seg = work / f"seg{i}.mp4"
             subprocess.run([rv.ffmpeg_exe(), "-y", "-loglevel", "error", "-loop", "1", "-framerate", "25", "-i", str(png), "-i", str(audio),
-                            "-af", f"apad=pad_dur={HOLD}", "-t", f"{seconds + HOLD:.2f}", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "23",
+                            "-af", f"apad=pad_dur={HOLD}", "-t", f"{seconds + HOLD:.2f}", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17",
                             "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2", str(seg)], check=True)
             segments.append(seg)
         browser.close()

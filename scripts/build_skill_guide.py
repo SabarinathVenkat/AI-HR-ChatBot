@@ -30,7 +30,7 @@ h1,h2,h3,p,ol,ul,figure{margin:0}
 h1,h2,h3,.display{font-family:Showcase,"Segoe UI",Arial,sans-serif;font-weight:600}
 h1,h2{line-height:1.09;letter-spacing:-.057em}
 h1{font-size:clamp(3rem,5.4vw,5.8rem)}
-h2{font-size:clamp(2rem,3.7vw,4rem);max-width:23ch}
+h2{font-size:clamp(1.9rem,3.2vw,3.6rem);max-width:23ch}
 h3{font-size:clamp(1.15rem,1.7vw,1.55rem);letter-spacing:-.035em;line-height:1.23}
 p{max-width:62ch}em{font-style:normal;color:var(--yellow)}
 .topbar,.foot{position:fixed;z-index:10;left:0;width:100%;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,70px);color:var(--navy)}
@@ -49,7 +49,7 @@ p{max-width:62ch}em{font-style:normal;color:var(--yellow)}
 .progress{position:absolute;left:0;top:-2px;height:3px;background:var(--orange);width:5%;transition:width .3s ease}
 main{padding:var(--top) 0 var(--foot)}
 section{min-height:calc(100svh - var(--top) - var(--foot));display:flex;align-items:center;position:relative;border-bottom:1px solid var(--line)}
-.wrap{width:min(1280px,90%);margin:auto;padding:clamp(24px,4vh,56px) 0}
+.wrap{width:min(1560px,94%);margin:auto;padding:clamp(24px,4vh,56px) 0}
 .eyebrow{font-size:.83rem;font-weight:700;color:var(--blue);margin-bottom:15px;letter-spacing:.13em;text-transform:uppercase}
 .hero{background:var(--navy);color:white;isolation:isolate;overflow:hidden;border:0}
 .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 78% 40%,#1b4f94 0%,#12376c 38%,#0c2c5a 72%)}
@@ -59,7 +59,7 @@ section{min-height:calc(100svh - var(--top) - var(--foot));display:flex;align-it
 .hero .origin{display:block;margin-top:34px;border-left:3px solid var(--yellow);padding-left:14px;max-width:44ch;font-size:1rem;color:#e1eaf6}
 .pale{background:linear-gradient(115deg,#f7faff,#eaf2fa)}
 .dark{background:var(--navy);color:white}
-.split{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(28px,5vw,80px);align-items:center}
+.split{display:grid;grid-template-columns:minmax(0,.58fr) minmax(0,1.42fr);gap:clamp(24px,3.4vw,56px);align-items:center}
 .lead{color:var(--muted);margin-top:18px;max-width:46ch}
 .dark .lead{color:#dce8f7}
 .stepnum{display:inline-grid;place-items:center;background:var(--navy);color:#fff;width:46px;height:46px;border-radius:50%;font-weight:700;margin-bottom:16px}
@@ -71,7 +71,7 @@ section{min-height:calc(100svh - var(--top) - var(--foot));display:flex;align-it
 .warnstrip{background:#fff1c7;border-color:var(--orange)}
 .draft{background:#f8fbfe;color:var(--navy);border-radius:14px;overflow:hidden;box-shadow:0 12px 30px #00132d30;border:1px solid var(--line)}
 .draft-head{padding:12px 20px;font-size:.9rem;font-weight:600;border-bottom:1px solid var(--line);background:#fff}
-.draft img{display:block;width:100%;height:auto;max-height:calc(100svh - var(--top) - var(--foot) - 190px);object-fit:contain;background-color:#f8fbff;background-image:linear-gradient(#9ab3d424 1px,transparent 1px),linear-gradient(90deg,#9ab3d424 1px,transparent 1px);background-size:24px 24px}
+.draft img{display:block;width:100%;height:auto;max-height:calc(100svh - var(--top) - var(--foot) - 130px);object-fit:contain;cursor:zoom-in;image-rendering:auto;background-color:#f8fbff;background-image:linear-gradient(#9ab3d424 1px,transparent 1px),linear-gradient(90deg,#9ab3d424 1px,transparent 1px);background-size:24px 24px}
 .section-head{margin-bottom:clamp(22px,4vh,46px)}
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2.4vw,34px)}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
@@ -87,6 +87,7 @@ section{min-height:calc(100svh - var(--top) - var(--foot));display:flex;align-it
 .light-roles .role{border-color:var(--line)}.light-roles .role h3{color:var(--ink)}.light-roles .role p{color:var(--muted)}
 .closing-question{margin-top:30px;color:var(--blue);font-weight:600;max-width:55ch;font-size:clamp(1.1rem,1.6vw,1.45rem)}
 dialog{color:var(--ink);border:1px solid var(--line);border-radius:16px;background:white;padding:24px;width:min(540px,calc(100vw - 32px));max-height:80svh;box-shadow:0 20px 80px #001d4066}
+#zoom-dialog{width:min(96vw,2000px);max-height:94svh;padding:10px;overflow:auto}#zoom-dialog img{display:block;max-width:none;width:auto;height:auto}
 dialog::backdrop{background:#071a36a8}
 .dialoghead{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px;gap:12px}
 .dialoghead h2{font-size:1.55rem;letter-spacing:-.035em}
@@ -137,7 +138,7 @@ function showNotes(){document.querySelector('#note-title').textContent=sections[
 document.querySelector('#contents').addEventListener('click',()=>menu.showModal());
 document.querySelector('#notes').addEventListener('click',showNotes);
 document.querySelectorAll('dialog').forEach(d=>{
-  d.querySelector('button').addEventListener('click',()=>d.close());
+  d.querySelector('button')?.addEventListener('click',()=>d.close());
   d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});
 });
 links.forEach((l,i)=>l.addEventListener('click',e=>{e.preventDefault();menu.close();go(i);}));
@@ -155,6 +156,8 @@ document.addEventListener('keydown',e=>{
   if(e.key.toLowerCase()==='n'){e.preventDefault();showNotes();}
 });
 addEventListener('scroll',observeScroll,{passive:true});addEventListener('resize',observeScroll);
+document.querySelectorAll('.draft img').forEach(img=>img.addEventListener('click',()=>{const z=document.querySelector('#zoom-dialog');z.querySelector('img').src=img.src;z.showModal();z.scrollTop=0;z.scrollLeft=0;}));
+const zoom=document.querySelector('#zoom-dialog');zoom.addEventListener('click',()=>zoom.close());
 update();
 """
 
@@ -175,7 +178,7 @@ def step_slide(shots: Path, sid: str, shot: str, number: int, title: str, text: 
     listing = f"<ul class=bullets>{bullets}</ul>" if points else ""
     body = (f'<div class="split"><div><div class="eyebrow">{part}</div><div class="stepnum{" last" if last else ""}">{number}</div>'
             f'<h2>{title}</h2><p class="lead">{text}</p>{listing}</div>'
-            f'<figure class="draft"><div class="draft-head">{html.escape(caption)}</div>'
+            f'<figure class="draft"><div class="draft-head">{html.escape(caption)} <span style="font-weight:400;color:#455d74">(click to enlarge)</span></div>'
             f'<img src="{image(shots, shot)}" alt="{html.escape(caption)}"></figure></div>')
     return slide(sid, title, notes, body, "pale" if number % 2 else "")
 
@@ -287,7 +290,7 @@ def build(shots: Path) -> str:
             f'<button class="pagebtn" id="next" title="Next (Right arrow)" aria-label="Next slide">{icon("right")}</button></nav></footer>'
             f'<dialog id="contents-dialog"><div class="dialoghead"><h2>Contents</h2><button class="close" aria-label="Close">{icon("x")}</button></div><ol class="menu">{contents}</ol></dialog>'
             f'<dialog id="notes-dialog"><div class="dialoghead"><h2>Speaker notes</h2><button class="close" aria-label="Close">{icon("x")}</button></div>'
-            f'<p class="note-title" id="note-title"></p><p id="notes-text"></p></dialog><script>{SCRIPT}</script></body></html>')
+            f'<p class="note-title" id="note-title"></p><p id="notes-text"></p></dialog><dialog id="zoom-dialog"><img alt="Full size screenshot"></dialog><script>{SCRIPT}</script></body></html>')
 
 
 def main() -> None:
