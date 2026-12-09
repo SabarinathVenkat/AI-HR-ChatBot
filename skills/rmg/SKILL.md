@@ -15,8 +15,10 @@ template. The result goes to a client, so it must be true: the candidate will be
 - The JD: a file, pasted text, or just a list of skills.
 - The candidate's current resume (.docx, .pdf or .txt).
 - The company template: `assets/template.docx` in this skill if it is there, otherwise ask RMG to attach it.
-- The level. **Mirror** (as is, the default), **Bridge** (aim for at least 50 percent of the must-haves shown) or **Summit** (at least
-  80 percent). If RMG did not say, ask with a choice (Mirror recommended), see `reference/questions.md`. Read `reference/match-levels.md` for Bridge and Summit.
+- The level. **Mirror** (as is), **Bridge** (aim for at least 50 percent of the must-haves shown) or **Summit** (at least
+  80 percent). **Always ask for the level first, as a choice, before you read, measure or write anything** (Mirror recommended),
+  see `reference/questions.md`. Skip the question only if the request names the level in words (for example "Summit"). Never
+  pick a level for the user, and never start without one. Read `reference/match-levels.md` for Bridge and Summit.
 
 ## Rules you never break
 
@@ -32,6 +34,7 @@ template. The result goes to a client, so it must be true: the candidate will be
 
 ## Steps
 
+0. **Ask the level.** Before anything else, ask which level (Mirror, Bridge or Summit) as a choice. Wait for the answer.
 1. **Read the JD.** List the must-have skills and the nice-to-have skills as the JD words them. Note the minimum years and the
    domain. If the JD has several roles, ask RMG which one.
 2. **Read the resume.** Note the summary, skills, projects and their bullets, certifications and education.

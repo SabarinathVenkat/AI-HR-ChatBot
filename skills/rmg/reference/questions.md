@@ -16,8 +16,8 @@ Read this before you ask RMG or the candidate anything. The aim is that they cli
 
 ## The questions, in the order they come up
 
-1. **Level** (single choice): Mirror (as is, Recommended) / Bridge (at least 50 percent) / Summit (at least 80 percent). Ask only if
-   RMG did not say.
+1. **Level** (single choice): Mirror (as is, Recommended) / Bridge (at least 50 percent) / Summit (at least 80 percent). This is the **first** question, asked before you read, measure or write anything. Skip it
+   only if the request names the level in words.
 2. **Which role** (single choice), only when the JD has several roles. Options are the role titles from the JD.
 3. **Pictures in the header** (multi-select), one option per picture found, labelled with its file name and alt text, plus
    "None of them". Nothing is placed without the answer.

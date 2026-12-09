@@ -400,3 +400,12 @@ def test_the_skill_asks_with_choices_and_names_every_question():
     for topic in ("Level", "Which role", "Pictures in the header", "Skills the candidate has", "Which project",
                   "Approve the warned additions", "What next", "Candidate approval"):
         assert topic in questions
+
+
+def test_the_level_is_asked_before_any_work():
+    body = frontmatter_and_body()[1]
+    steps = body.split("## Steps")[1]
+
+    assert steps.lstrip().startswith("0. **Ask the level.**")
+    assert "Always ask for the level first" in body
+    assert "the default" not in body.split("## Rules you never break")[0]
