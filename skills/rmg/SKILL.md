@@ -16,7 +16,7 @@ template. The result goes to a client, so it must be true: the candidate will be
 - The candidate's current resume (.docx, .pdf or .txt).
 - The company template: `assets/template.docx` in this skill if it is there, otherwise ask RMG to attach it.
 - The level. **Mirror** (as is, the default), **Bridge** (aim for at least 50 percent of the must-haves shown) or **Summit** (at least
-  80 percent). If RMG did not say, use Mirror and mention the others. Read `reference/match-levels.md` for Bridge and Summit.
+  80 percent). If RMG did not say, ask with a choice (Mirror recommended), see `reference/questions.md`. Read `reference/match-levels.md` for Bridge and Summit.
 
 ## Rules you never break
 
@@ -68,6 +68,13 @@ template. The result goes to a client, so it must be true: the candidate will be
    those. It puts them in the header's empty right cell, under the company logo. If it says "not placed", tell RMG in the note.
 7. **Hand over two things**, as described in `reference/output-format.md`: the tailored `.docx`, and a short "JD match and
    gaps" note for RMG only (it is not for the client).
+
+## Ask with choices, not typing
+
+Every question to RMG or the candidate is a choice they click or a short list they answer with a letter: the level, which role,
+which badges to keep, which gap skills the candidate has, in which project, whether to keep warned additions, and what to do
+next. Read `reference/questions.md` for the tool to use and the exact questions. Never ask an open question when a list will do,
+and ask everything that is open in one go.
 
 ## Levels, then Polish and Deep match
 

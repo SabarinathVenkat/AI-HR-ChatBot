@@ -390,3 +390,13 @@ def test_the_inspector_shows_line_breaks_and_finds_sample_text_left_over(tmp_pat
     assert any("2 line break(s) inside" in line for line in inspector.describe(template))
     assert inspector.leftovers(template, make("done.docx", ["SKILLS", "Real candidate text here", "Python"])) == []
     assert inspector.leftovers(template, make("bad.docx", ["SKILLS", sample, "Python"])) == [sample]
+
+
+def test_the_skill_asks_with_choices_and_names_every_question():
+    body = frontmatter_and_body()[1]
+    questions = (SKILL / "reference" / "questions.md").read_text(encoding="utf-8")
+
+    assert "reference/questions.md" in body
+    for topic in ("Level", "Which role", "Pictures in the header", "Skills the candidate has", "Which project",
+                  "Approve the warned additions", "What next", "Candidate approval"):
+        assert topic in questions
